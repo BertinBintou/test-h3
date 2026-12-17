@@ -1,0 +1,36 @@
+fichier a modifier dans le front 
+
+créer le fichier react 
+npm create vite@latest frontend -- --template react
+-app 
+-viteconfig 
+
+
+
+Lancer
+
+docker compose up --build
+
+Puis ouvre :
+
+    le front : http://localhost:5173 (affiche « Hello World » venant de l'API) ;
+    l'API : http://localhost:8000 ;
+    la doc auto de FastAPI : http://localhost:8000/docs.
+
+Version dev avec rechargement automatique
+
+
+docker compose up                # démarre sans rebuild (si l'image existe déjà)
+
+docker compose start             # relance des conteneurs déjà créés et arrêtés
+
+docker compose stop              # arrête les conteneurs (sans les supprimer)
+
+docker compose start             # relance des conteneurs déjà créés et arrêtés
+
+docker compose down              # arrête et supprime conteneurs + réseau
+
+
+docker compose stop backend      # arrête un seul service
+docker compose start             # relance des conteneurs déjà créés et arrêtés
+docker compose restart           # redémarre les conteneurs

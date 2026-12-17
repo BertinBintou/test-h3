@@ -1,0 +1,73 @@
+Lancer
+
+docker compose up --build        # build puis démarre (à utiliser après un changement de code/Dockerfile)
+docker compose up                # démarre sans rebuild (si l'image existe déjà)
+docker compose up -d             # démarre en arrière-plan (detached)
+docker compose up -d --build     # build + arrière-plan
+docker compose up backend        # démarre un seul service
+
+Après un premier build, docker compose up suffit tant que tu n'as pas modifié le Dockerfile ou les dépendances (requirements.txt, package.json). Avec les volumes du mode dev, les changements de code sont pris en compte sans rebuild.
+Stopper
+
+docker compose stop              # arrête les conteneurs (sans les supprimer)
+docker compose stop backend      # arrête un seul service
+docker compose start             # relance des conteneurs déjà créés et arrêtés
+docker compose restart           # redémarre les conteneurs
+
+Si tu es en mode attaché (sans -d), Ctrl + C arrête aussi les conteneurs.
+Supprimer
+
+docker compose down              # arrête et supprime conteneurs + réseau
+docker compose down -v           # idem + supprime les volumes (données de base de données perdues)
+docker compose down --rmi all    # idem + supprime les images construites
+docker compose down --remove-orphans   # supprime aussi les conteneurs de services retirés du fichier
+
+Différence à retenir : stop met en pause, down détruit les conteneurs (l'image reste, donc le prochain up est rapide).
+Voir ce qui tourne
+
+docker compose ps                # état des conteneurs du projet
+docker compose ps -a             # y compris les conteneurs arrêtés
+docker compose logs              # logs de tous les services
+docker compose logs -f           # logs en direct (follow)
+docker compose logs -f backend   # logs en direct d'un seul service
+docker compose top               # processus en cours dans chaque conteneur
+
+Build
+
+docker compose build             # construit les images sans démarrer
+docker compose build --no-cache  # reconstruit sans utiliser le cache (utile si un build se comporte bizarrement)
+docker compose pull              # télécharge les images à jour (postgres, redis...)
+
+Entrer dans un conteneur / exécuter une commande
+
+docker compose exec backend bash          # shell dans un conteneur qui tourne
+docker compose exec frontend sh           # sur Alpine, c'est sh (pas bash)
+docker compose run --rm backend pytest    # lance une commande ponctuelle dans un nouveau conteneur
+
+Vérifier la configuration
+
+docker compose config            # affiche le compose final (utile pour déboguer le YAML)
+
+Nettoyage global Docker
+
+Ces commandes ne concernent pas que ton projet, soyez prudent :
+
+docker ps                        # conteneurs en cours
+docker ps -a                     # tous les conteneurs
+docker images                    # liste des images
+docker system prune              # supprime conteneurs arrêtés, réseaux et images orphelines inutilisés
+docker system prune -a           # supprime aussi toutes les images non utilisées
+docker volume prune              # supprime les volumes inutilisés
+docker system df                 # espace disque utilisé par Docker
+
+Workflow typique
+
+docker compose up -d --build     # premier lancement
+docker compose logs -f           # suivre les logs
+docker compose stop              # fin de journée
+docker compose up -d             # le lendemain
+docker compose down              # nettoyage du projet
+
+Remarque
+
+Selon ta version, tu peux voir docker-compose (avec un tiret) dans d'anciens tutoriels. C'est l'ancienne version (v1), aujourd'hui remplacée par docker compose (sans tiret), qui est intégrée à Docker.
