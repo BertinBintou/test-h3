@@ -10,7 +10,7 @@ function App() {
       .catch(() => setMessage("Erreur : API injoignable"));
   }, []);
 
-  return <h1>{message}</h1>;
+  return <h1>{message} ajout de bertin front</h1>;
 }
 
 export default App;
